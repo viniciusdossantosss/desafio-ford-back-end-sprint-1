@@ -6,12 +6,17 @@ namespace Sprint_1_Ford_Enter_Lanchonete
 {
     public class Professor : Pessoa
     {
-        public double Salario { get; set; }
+        public double Salario { get; private set; }
         public List<string> Turmas { get; private set; }
 
         public Professor(string nome, string cpf, DateTime dataNascimento, double salario)
             : base(nome, cpf, dataNascimento)
         {
+            if (salario < 0)
+            {
+                throw new ArgumentException("O salário não pode ser negativo.", nameof(salario));
+            }
+
             Salario = salario;
             Turmas = new List<string>();
         }
@@ -25,10 +30,10 @@ namespace Sprint_1_Ford_Enter_Lanchonete
             Turmas.Add(turma);
         }
 
-        public override string ToString()
+        public override string ObterDadosFormatados()
         {
             string turmasStr = Turmas.Any() ? string.Join(", ", Turmas) : "Nenhuma turma registrada";
-            return $"{base.ToString()}\nSalário: {Salario:C}\nTurmas: {turmasStr}";
+            return $"{base.ObterDadosFormatados()}\nSalário: {Salario:C}\nTurmas: {turmasStr}";
         }
     }
 }

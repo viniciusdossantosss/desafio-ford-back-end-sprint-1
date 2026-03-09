@@ -6,12 +6,17 @@ namespace Sprint_1_Ford_Enter_Lanchonete
 {
     public class Aluno : Pessoa
     {
-        public string Matricula { get; set; }
+        public string Matricula { get; private set; }
         public List<double> Notas { get; private set; }
 
         public Aluno(string nome, string cpf, DateTime dataNascimento, string matricula)
             : base(nome, cpf, dataNascimento)
         {
+            if (string.IsNullOrWhiteSpace(matricula))
+            {
+                throw new ArgumentException("A matrícula não pode ser vazia.", nameof(matricula));
+            }
+
             Matricula = matricula;
             Notas = new List<double>();
         }
@@ -30,10 +35,10 @@ namespace Sprint_1_Ford_Enter_Lanchonete
             return Notas.Any() ? Notas.Average() : 0;
         }
 
-        public override string ToString()
+        public override string ObterDadosFormatados()
         {
             string notasStr = Notas.Any() ? string.Join(", ", Notas) : "Nenhuma nota registrada";
-            return $"{base.ToString()}\nMatrícula: {Matricula}\nNotas: {notasStr}\nMédia: {CalcularMedia():F2}";
+            return $"{base.ObterDadosFormatados()}\nMatrícula: {Matricula}\nNotas: {notasStr}\nMédia: {CalcularMedia():F2}";
         }
     }
 }

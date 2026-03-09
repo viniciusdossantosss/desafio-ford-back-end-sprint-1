@@ -1,15 +1,21 @@
-﻿﻿namespace Sprint_1_Ford_Enter_Lanchonete
+﻿using System;
+
+namespace Sprint_1_Ford_Enter_Lanchonete
 {
     class Program
     {
         static void Main(string[] args)
         {
-            // 1. Criamos a dependência (o repositório)
-            IRepositorioDePessoas repositorio = new PessoaRepositorioEmMemoria();
-
-            // 2. Injetamos a dependência na classe que precisa dela
-            var sistemaUI = new SistemaGestaoUI(repositorio);
-            sistemaUI.Executar();
+            try
+            {
+                var sistemaUI = new SistemaGestaoUI();
+                sistemaUI.Executar();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Ocorreu um erro fatal na aplicação.");
+                Console.WriteLine($"Detalhes: {ex.Message}");
+            }
         }
     }
 }

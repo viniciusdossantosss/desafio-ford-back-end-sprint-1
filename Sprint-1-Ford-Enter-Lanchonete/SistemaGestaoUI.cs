@@ -1,4 +1,5 @@
-﻿﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -7,13 +8,7 @@ namespace Sprint_1_Ford_Enter_Lanchonete
 {
     public class SistemaGestaoUI
     {
-        private readonly IRepositorioDePessoas _repositorio;
-
-        // Injeção de Dependência via construtor
-        public SistemaGestaoUI(IRepositorioDePessoas repositorio)
-        {
-            _repositorio = repositorio;
-        }
+        private readonly List<Pessoa> _pessoas = new List<Pessoa>();
 
         public void Executar()
         {
@@ -63,53 +58,40 @@ namespace Sprint_1_Ford_Enter_Lanchonete
             {
                 Console.Clear();
                 Console.WriteLine("--- Cadastro de Aluno ---");
-                Console.Write("Nome: ");
-                string nome = Console.ReadLine();
-
-                Console.Write("CPF: ");
-                string cpf = Console.ReadLine();
-
-                Console.Write("Data de Nascimento (dd/MM/yyyy): ");
-                if (!DateTime.TryParseExact(Console.ReadLine(), "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime dataNascimento))
-                {
-                    Console.WriteLine("Formato de data inválido. Use dd/MM/yyyy.");
-                    Pausar();
-                    return;
-                }
+                
+                var dadosComuns = LerDadosComuns();
+                if (dadosComuns == null) return; // Usuário errou a data ou cancelou
 
                 Console.Write("Matrícula: ");
                 string matricula = Console.ReadLine();
+                
+                // A validação agora ocorre no construtor. Se falhar, cai no catch abaixo.
+                Aluno aluno = new Aluno(dadosComuns.Value.nome, dadosComuns.Value.cpf, dadosComuns.Value.dataNascimento, matricula);
 
-                Aluno aluno = new Aluno(nome, cpf, dataNascimento, matricula);
-
-                Console.Write("Deseja adicionar notas agora? (s/n): ");
-                if (Console.ReadLine()?.ToLower() == "s")
+                Console.WriteLine("Digite as notas (ou 'fim' para encerrar):");
+                while (true)
                 {
-                    do
+                    Console.Write("Nota: ");
+                    string entrada = Console.ReadLine();
+                    if (string.IsNullOrWhiteSpace(entrada) || entrada.ToLower() == "fim") break;
+
+                    if (double.TryParse(entrada, NumberStyles.Any, CultureInfo.InvariantCulture, out double nota))
                     {
-                        Console.Write("Digite a nota (0-10): ");
-                        if (double.TryParse(Console.ReadLine(), out double nota))
-                        {
-                            try
-                            {
-                                aluno.AdicionarNota(nota);
-                                Console.WriteLine("Nota adicionada com sucesso.");
-                            }
-                            catch (ArgumentException ex)
-                            {
-                                Console.WriteLine($"Erro: {ex.Message}");
-                            }
-                        }
-                        else
-                        {
-                            Console.WriteLine("Entrada inválida. Por favor, digite um número.");
-                        }
-                        Console.Write("Adicionar outra nota? (s/n): ");
-                    } while (Console.ReadLine()?.ToLower() == "s");
+                        try { aluno.AdicionarNota(nota); }
+                        catch (ArgumentException ex) { Console.WriteLine($"Erro: {ex.Message}"); }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Valor inválido. Digite um número.");
+                    }
                 }
 
-                _repositorio.Adicionar(aluno);
+                _pessoas.Add(aluno);
                 Console.WriteLine("\nAluno cadastrado com sucesso!");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine($"\nErro de validação: {ex.Message}");
             }
             catch (Exception ex)
             {
@@ -124,52 +106,38 @@ namespace Sprint_1_Ford_Enter_Lanchonete
             {
                 Console.Clear();
                 Console.WriteLine("--- Cadastro de Professor ---");
-                Console.Write("Nome: ");
-                string nome = Console.ReadLine();
-
-                Console.Write("CPF: ");
-                string cpf = Console.ReadLine();
-
-                Console.Write("Data de Nascimento (dd/MM/yyyy): ");
-                if (!DateTime.TryParseExact(Console.ReadLine(), "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime dataNascimento))
-                {
-                    Console.WriteLine("Formato de data inválido. Use dd/MM/yyyy.");
-                    Pausar();
-                    return;
-                }
+                
+                var dadosComuns = LerDadosComuns();
+                if (dadosComuns == null) return;
 
                 Console.Write("Salário: ");
-                if (!double.TryParse(Console.ReadLine(), out double salario) || salario < 0)
+                if (!double.TryParse(Console.ReadLine(), NumberStyles.Any, CultureInfo.InvariantCulture, out double salario))
                 {
-                    Console.WriteLine("Salário inválido. Digite um valor numérico positivo.");
+                    Console.WriteLine("Salário inválido. Digite um valor numérico.");
                     Pausar();
                     return;
                 }
 
-                Professor professor = new Professor(nome, cpf, dataNascimento, salario);
+                // Se o salário for negativo, o construtor do Professor lança exceção
+                Professor professor = new Professor(dadosComuns.Value.nome, dadosComuns.Value.cpf, dadosComuns.Value.dataNascimento, salario);
 
-                Console.Write("Deseja adicionar turmas? (s/n): ");
-                if (Console.ReadLine()?.ToLower() == "s")
+                Console.WriteLine("Digite as turmas (ou 'fim' para encerrar):");
+                while (true)
                 {
-                    do
-                    {
-                        Console.Write("Nome da turma: ");
-                        string turma = Console.ReadLine();
-                        try
-                        {
-                            professor.AdicionarTurma(turma);
-                            Console.WriteLine("Turma adicionada com sucesso.");
-                        }
-                        catch (ArgumentException ex)
-                        {
-                            Console.WriteLine($"Erro: {ex.Message}");
-                        }
-                        Console.Write("Adicionar outra turma? (s/n): ");
-                    } while (Console.ReadLine()?.ToLower() == "s");
+                    Console.Write("Turma: ");
+                    string turma = Console.ReadLine();
+                    if (string.IsNullOrWhiteSpace(turma) || turma.ToLower() == "fim") break;
+
+                    try { professor.AdicionarTurma(turma); }
+                    catch (ArgumentException ex) { Console.WriteLine($"Erro: {ex.Message}"); }
                 }
 
-                _repositorio.Adicionar(professor);
+                _pessoas.Add(professor);
                 Console.WriteLine("\nProfessor cadastrado com sucesso!");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine($"\nErro de validação: {ex.Message}");
             }
             catch (Exception ex)
             {
@@ -182,16 +150,15 @@ namespace Sprint_1_Ford_Enter_Lanchonete
         {
             Console.Clear();
             Console.WriteLine("--- Lista de Pessoas Cadastradas ---");
-            var pessoas = _repositorio.ObterTodos();
-            if (!pessoas.Any())
+            if (!_pessoas.Any())
             {
                 Console.WriteLine("Nenhuma pessoa cadastrada no sistema.");
             }
             else
             {
-                foreach (var pessoa in pessoas)
+                foreach (var pessoa in _pessoas)
                 {
-                    Console.WriteLine(pessoa);
+                    Console.WriteLine(pessoa.ObterDadosFormatados());
                     Console.WriteLine("-----------------------------------");
                 }
             }
@@ -202,17 +169,16 @@ namespace Sprint_1_Ford_Enter_Lanchonete
         {
             Console.Clear();
             Console.WriteLine("--- Estatísticas do Sistema ---");
-            var pessoas = _repositorio.ObterTodos().ToList(); // Materializa a lista para múltiplas consultas
-            if (!pessoas.Any())
+            if (!_pessoas.Any())
             {
                 Console.WriteLine("Nenhuma pessoa cadastrada para calcular estatísticas.");
             }
             else
             {
-                var alunos = pessoas.OfType<Aluno>().ToList();
-                var professores = pessoas.OfType<Professor>().ToList();
+                var alunos = _pessoas.OfType<Aluno>().ToList();
+                var professores = _pessoas.OfType<Professor>().ToList();
 
-                Console.WriteLine($"Total de Pessoas: {pessoas.Count}");
+                Console.WriteLine($"Total de Pessoas: {_pessoas.Count}");
                 Console.WriteLine($"Total de Alunos: {alunos.Count}");
                 Console.WriteLine($"Total de Professores: {professores.Count}");
 
@@ -239,6 +205,40 @@ namespace Sprint_1_Ford_Enter_Lanchonete
                 }
             }
             Pausar();
+        }
+
+        // Método auxiliar para evitar duplicação de código (DRY)
+        private (string nome, string cpf, DateTime dataNascimento)? LerDadosComuns()
+        {
+            Console.Write("Nome: ");
+            string nome = Console.ReadLine();
+            
+            if (string.IsNullOrWhiteSpace(nome))
+            {
+                Console.WriteLine("O nome não pode ser vazio.");
+                Pausar();
+                return null;
+            }
+
+            Console.Write("CPF: ");
+            string cpf = Console.ReadLine();
+            
+
+            if (string.IsNullOrWhiteSpace(cpf))
+            {
+                Console.WriteLine("O CPF não pode ser vazio.");
+                Pausar();
+                return null;
+            }
+
+            Console.Write("Data de Nascimento (dd/MM/yyyy): ");
+            if (!DateTime.TryParseExact(Console.ReadLine(), "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime dataNascimento))
+            {
+                Console.WriteLine("Formato de data inválido. Use dd/MM/yyyy.");
+                Pausar();
+                return null;
+            }
+            return (nome, cpf, dataNascimento);
         }
 
         private void Pausar()
