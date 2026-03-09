@@ -1,0 +1,15 @@
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\bin\Debug\net10.0\Sprint-1-Ford-Enter-Lanchonete.exe
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\bin\Debug\net10.0\Sprint-1-Ford-Enter-Lanchonete.deps.json
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\bin\Debug\net10.0\Sprint-1-Ford-Enter-Lanchonete.runtimeconfig.json
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\bin\Debug\net10.0\Sprint-1-Ford-Enter-Lanchonete.dll
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\bin\Debug\net10.0\Sprint-1-Ford-Enter-Lanchonete.pdb
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\obj\Debug\net10.0\Sprint-1-Ford-Enter-Lanchonete.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\obj\Debug\net10.0\Sprint-1-Ford-Enter-Lanchonete.AssemblyInfoInputs.cache
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\obj\Debug\net10.0\Sprint-1-Ford-Enter-Lanchonete.AssemblyInfo.cs
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\obj\Debug\net10.0\Sprint-1-Ford-Enter-Lanchonete.csproj.CoreCompileInputs.cache
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\obj\Debug\net10.0\Sprint-1-Ford-Enter-Lanchonete.sourcelink.json
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\obj\Debug\net10.0\Sprint-1-Ford-Enter-Lanchonete.dll
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\obj\Debug\net10.0\refint\Sprint-1-Ford-Enter-Lanchonete.dll
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\obj\Debug\net10.0\Sprint-1-Ford-Enter-Lanchonete.pdb
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\obj\Debug\net10.0\Sprint-1-Ford-Enter-Lanchonete.genruntimeconfig.cache
+C:\Users\014.381672\RiderProjects\Ford-Enter\Sprint-1-Ford-Enter-Lanchonete\Sprint-1-Ford-Enter-Lanchonete\obj\Debug\net10.0\ref\Sprint-1-Ford-Enter-Lanchonete.dll
